@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心跳情书 💘</title>
+  <style>
+    body {
+      background: #ffebee;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: "PingFang SC", sans-serif;
+    }
+    .letter {
+      text-align: center;
+      padding: 2rem;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(244, 67, 54, 0.2);
+      max-width: 90%;
+    }
+    #message {
+      font-size: 1.8rem;
+      color: #e91e63;
+      transition: color 0.3s ease;
+      line-height: 1.6;
+    }
+    .heart {
+      animation: heartbeat 1.2s infinite;
+      display: inline-block;
+      margin: 1rem 0;
+    }
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      14% { transform: scale(1.1); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.1); }
+      70% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="letter">
+    <div class="heart">❤️</div>
+    <div id="message">正在加载你的心跳...</div>
+  </div>
+
+  <script>
+    // 情话库（可替换为你自己的内容）
+    const loveMessages = [
+      "遇见你，是我代码里最美的意外。",
+      "我的世界因你而不再有 bug。",
+      "想和你一起写完人生的每一行代码。",
+      "你是我心跳加速的唯一原因。",
+      "情人节快乐！今天只为你运行。"
+    ];
+
+    const messageEl = document.getElementById('message');
+    let currentIndex = 0;
+
+    // 模拟心跳节奏切换情话
+    function updateMessage() {
+      messageEl.textContent = loveMessages[currentIndex];
+      // 心跳变色效果
+      messageEl.style.color = `hsl(${Math.random() * 20 + 340}, 80%, 60%)`;
+      currentIndex = (currentIndex + 1) % loveMessages.length;
+    }
+
+    // 初始显示
+    updateMessage();
+    // 每 3 秒切换一次（模拟心跳间隔）
+    setInterval(updateMessage, 3000);
+  </script>
+</body>
+</html>
